@@ -33,3 +33,27 @@ Build a small, complete software vertical slice with existing IKEA power-monitor
 - **Deferred:** outside initial milestone.
 
 The Notion Product HQ is the existing planning workspace; this Markdown bundle is a separate snapshot suitable for a private repository. It does not modify Notion or create a GitHub repository.
+
+## Run the pump simulation
+
+Use Go 1.24 or newer from the repository root.
+
+```sh
+go test ./...
+go run ./cmd/monitor
+```
+
+The command replays a fixed sequence and emits one JSON record per input. With
+the default settings you should see one completed cycle, a source disconnect,
+and two partial cycles. Power is `null` when the source is unavailable or the
+last reading is stale.
+
+The default thresholds are 30 W to start and 5 W to stop. The replay requires one
+second of confirming observations and expires readings after four seconds.
+Override these values with `-start-w`, `-stop-w`, `-debounce`, and `-stale-after`.
+These values illustrate the simulator and need calibration for real equipment.
+
+Cycle boundaries are the timestamps of samples that confirm transitions. A
+cycle seen already in progress has an unknown start. A run interrupted by loss
+or stale telemetry has an unknown end. Only cycles with both boundaries count
+as completed. The replay keeps state in memory and exits when the sequence ends.
