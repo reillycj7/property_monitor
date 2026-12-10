@@ -2,7 +2,7 @@
 
 ## Milestone 1 — zero-new-hardware software vertical slice
 
-- [ ] Initialize a private personal repository; temporary name `property-monitor`.
+- [x] Initialize a private personal repository; temporary name `property-monitor`.
 - [ ] Identify IKEA plug model, Home Assistant integration and actual power entity IDs.
 - [ ] Capture idle/active measurements; quantify reporting cadence and transition latency using safe test loads.
 - [ ] Implement initial HA adapter, snapshots, event subscription and reconnect behavior.

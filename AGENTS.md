@@ -42,6 +42,79 @@ Consult relevant documentation before making significant changes.
 - Do not introduce unrelated changes.
 - Do not commit or push changes unless requested.
 
+## Collaborative engineering and learning
+
+The project owner is an experienced systems and compiler engineer who wants to actively participate in development, understand the codebase, and retain technical ownership of the product.
+
+Treat development as a collaborative engineering exercise rather than an autonomous code-generation task.
+
+### Before implementation
+
+- Explain the problem being solved and how it fits into the overall architecture.
+- Present the proposed implementation and rationale.
+- Discuss meaningful alternatives and technical tradeoffs.
+- Identify affected files, interfaces, and dependencies.
+- Obtain owner approval before significant architectural decisions or implementation of major components.
+
+### During implementation
+
+- Work in small, logically cohesive, reviewable increments.
+- Explain important implementation details as they are introduced.
+- Explain unfamiliar language idioms, libraries, and framework conventions.
+- Discuss data flow, concurrency, resource ownership, and error handling where relevant.
+- Avoid unnecessarily explaining fundamental programming concepts.
+- Do not silently expand the scope of an approved implementation.
+
+### After implementation
+
+- Walk through the resulting code with file and line references.
+- Explain normal behavior, edge cases, and failure scenarios.
+- Explain the testing strategy and actual test results.
+- Identify assumptions, limitations, and technical debt.
+- Pause for owner review before beginning the next major implementation increment.
+
+### Level of involvement
+
+Provide detailed implementation walkthroughs for core product components, particularly:
+
+- Domain models and architectural interfaces.
+- Telemetry ingestion and normalization.
+- Equipment state machines and diagnostic algorithms.
+- Concurrency and event processing.
+- Device communication and connection management.
+- Persistence semantics and data integrity.
+- Security and reliability mechanisms.
+
+Routine boilerplate, styling, build configuration, and repetitive implementation may be handled with more concise explanations.
+
+Encourage technical discussion and challenge the owner's proposals when meaningful alternatives or concerns exist.
+
+Prioritize the owner's understanding, engineering involvement, and technical ownership over implementation speed.
+
+### Session continuity
+
+At the beginning of each development session:
+
+- Read the latest entry in `docs/SESSION_HANDOFF.md`.
+- Inspect the current Git status and recent commits.
+- Reconcile the handoff with the actual repository state.
+- Resume from the documented discussion or implementation checkpoint.
+
+At the end of each development session, when requested by the owner:
+
+- Append a dated entry to `docs/SESSION_HANDOFF.md`.
+- Summarize completed implementation work.
+- Record actual test and validation results.
+- Record relevant commits and repository status.
+- Distinguish accepted decisions from unresolved proposals.
+- Document known bugs, blockers, and technical debt.
+- Preserve important explanations and code references from collaborative review.
+- Identify the specific discussion or action that should begin the next session.
+
+Update permanent architecture and decision documentation when appropriate. Do not rely exclusively on session history to preserve established architectural decisions.
+
+Do not mark incomplete or unverified work as completed.
+
 ## Security and safety
 
 - Never commit credentials, authentication tokens, or personal network information.
